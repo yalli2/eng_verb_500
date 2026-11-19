@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit · Phrasal Verbs 500</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231d2b53%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22 font-weight=%22bold%22%3EPV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">PV</span><span>Phrasal Verbs 500<small>회화가 들리는 구동사</small></span></a>
+  <span class="sp"></span>
+  <button class="tbtn" id="bigBtn" title="글자 크게 (수업용 화면)">가 크게</button>
+  <a class="tbtn" href="index.html">🏠 메인</a>
+</div></header>
+
+<div class="uhead"><div class="wrap">
+  <div class="crumbs"><a href="index.html">메인</a> › <span id="crumb">Unit</span></div>
+  <h1 id="utitle">Unit</h1>
+  <p id="usub"></p>
+  <div class="unav">
+    <a id="prevU" href="#">← 이전 Unit</a>
+    <select id="selU" aria-label="Unit 선택"></select>
+    <a id="nextU" href="#">다음 Unit →</a>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-t="learn" class="on">📖 학습</button>
+    <button data-t="flash">🃏 플래시카드</button>
+    <button data-t="ex">✏️ 연습문제</button>
+    <button data-t="result">🏆 내 점수</button>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <!-- LEARN -->
+  <section class="panel on" id="p-learn">
+    <div class="toolbar">
+      <button class="tg acc" id="playAll">▶ 전체 듣기</button>
+      <button class="tg" id="stopAll">■ 정지</button>
+      <span class="sp"></span>
+      <button class="tg" id="hideMn">뜻 가리기</button>
+      <button class="tg" id="hideKo">해석 가리기</button>
+    </div>
+    <div class="lcards" id="lcards"></div>
+  </section>
+
+  <!-- FLASH -->
+  <section class="panel" id="p-flash">
+    <div class="fc-wrap">
+      <div class="toolbar">
+        <button class="tg" id="fcShuffle">🔀 섞기</button>
+        <button class="tg" id="fcFace">앞면: 영어</button>
+        <span class="sp"></span>
+        <button class="tg" id="fcOnly">모르는 카드만 (0)</button>
+      </div>
+      <div class="fc" id="fc"><div class="fc-in">
+        <div class="fc-f" id="fcF"></div>
+        <div class="fc-b" id="fcB"></div>
+      </div></div>
+      <div class="fc-bar"><i id="fcBar"></i></div>
+      <div class="fc-ctrl">
+        <button class="tg" id="fcPrev">◀ 이전</button>
+        <button class="tg" id="fcNo">🤔 몰라요</button>
+        <span class="cnt" id="fcCnt"></span>
+        <button class="tg" id="fcYes">😀 알아요</button>
+        <button class="tg" id="fcNext">다음 ▶</button>
+      </div>
+      <p style="text-align:center;color:var(--mute);font-size:13px;margin-top:14px">카드를 누르거나 스페이스바로 뒤집기 · ← → 키로 이동</p>
+    </div>
+  </section>
+
+  <!-- EXERCISES -->
+  <section class="panel" id="p-ex">
+    <div class="exnav" id="exnav"></div>
+    <div class="scorecard" id="scorecard"></div>
+    <div class="exbox" id="exbox"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="panel" id="p-result">
+    <div id="resbox"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Phrasal Verbs 500 · 예문과 해설은 수업용으로 새로 작성했습니다. 음성: 뉴럴 TTS 원어민 음성(미국 영어)</div></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/unit.js"></script>
+</body>
+</html>

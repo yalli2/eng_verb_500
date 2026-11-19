@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회화가 들리는 구동사 500 · Phrasal Verbs 500</title>
+<meta name="description" content="국제학교 영어 구동사 수업용 인터랙티브 학습 사이트 — 25개 Unit, 500개 구동사, 원어민 음성, 6종 연습문제와 자동 채점">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231d2b53%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22 font-weight=%22bold%22%3EPV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo">PV</span><span>Phrasal Verbs 500<small>회화가 들리는 구동사</small></span></a>
+  <span class="sp"></span>
+  <button class="tbtn" id="bigBtn" title="글자 크게 (수업용 화면)">가 크게</button>
+  <a class="tbtn" href="#units">Unit 목록</a>
+</div></header>
+
+<section class="hero">
+  <div class="bg-words" id="bgWords"></div>
+  <div class="wrap">
+    <span class="eyebrow">English Phrasal Verbs · Interactive Class</span>
+    <h1 class="serif">Hear it. Say it.<br><em>Use it.</em></h1>
+    <p>원어민이 매일 쓰는 구동사 500개를 25개 Unit으로 나눴어요. 원어민 음성으로 듣고, 플래시카드로 외우고, 6가지 연습문제를 풀면 점수가 바로 나와요.</p>
+    <div class="stats">
+      <div class="stat"><b>25</b><span>Units</span></div>
+      <div class="stat"><b>500</b><span>구동사 · 예문</span></div>
+      <div class="stat"><b>3,000</b><span>연습문제</span></div>
+      <div class="stat"><b id="myPct">0%</b><span>나의 진도</span></div>
+    </div>
+    <div class="btnrow">
+      <a class="pill" id="contBtn" href="unit.html?u=1">▶ Unit 1부터 시작하기</a>
+      <a class="pill ghost" href="#search">🔍 구동사 검색</a>
+    </div>
+  </div>
+</section>
+
+<section class="blk"><div class="wrap">
+  <h2 class="h2">이렇게 공부해요</h2>
+  <p class="sub">각 Unit은 구동사 20개로 구성되어 있어요.</p>
+  <div class="how">
+    <div><i>📖</i><b>1. 학습</b><p>구동사·뜻·예문을 원어민 음성으로 듣기. 느리게 듣기, 한국어 가리기로 스스로 점검.</p></div>
+    <div><i>🃏</i><b>2. 플래시카드</b><p>카드를 뒤집으며 뜻과 예문 암기. 모르는 카드만 다시 볼 수 있어요.</p></div>
+    <div><i>✏️</i><b>3. 연습문제</b><p>뜻 고르기 · 빈칸 · 듣기 · 쓰기 · 문장 배열 · 짝 맞추기 6종, 각 20문항.</p></div>
+    <div><i>🏆</i><b>4. 결과</b><p>제출하면 바로 채점과 해설. 최고 점수는 이 기기에 저장돼요.</p></div>
+  </div>
+</div></section>
+
+<section class="blk" id="units" style="padding-top:10px"><div class="wrap">
+  <h2 class="h2">Unit 목록</h2>
+  <p class="sub">원하는 Unit을 눌러 바로 이동하세요. 원 안의 숫자는 연습문제 평균 점수예요.</p>
+  <div class="grid" id="unitGrid"></div>
+</div></section>
+
+<section class="blk" id="search"><div class="wrap">
+  <h2 class="h2">500 구동사 검색</h2>
+  <p class="sub">영어나 한국어 뜻으로 찾아보세요. 전치사·부사별로 모아 볼 수도 있어요.</p>
+  <div class="searchbox"><input id="q" type="search" placeholder="예: give up, 포기, take…" autocomplete="off"><span id="cnt" style="color:var(--mute);font-size:14px;font-weight:700"></span></div>
+  <div class="pfil" id="pfil"></div>
+  <div class="reslist" id="res"></div>
+</div></section>
+
+<footer><div class="wrap">
+  Phrasal Verbs 500 · 국제학교 영어 구동사 수업용 학습 사이트 · 예문과 해설은 수업용으로 새로 작성했습니다.<br>
+  음성: 뉴럴 TTS 원어민 음성(미국 영어). 점수는 이 브라우저에만 저장됩니다.
+</div></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  const {entries,units,esc,pad,getUnit,ICON,playWord,bigToggle}=EV;
+  bigToggle(document.getElementById('bigBtn'));
+  const EXN=6;
+  document.getElementById('bgWords').textContent=entries.slice(0,140).map(e=>e.pv).join('  ·  ');
+
+  // unit grid
+  let total=0, lastStarted=0;
+  const grid=document.getElementById('unitGrid');
+  grid.innerHTML=units.map(u=>{
+    const sc=getUnit(u.n); const ks=Object.keys(sc);
+    const pct=Math.round(ks.reduce((a,k)=>a+sc[k].s/sc[k].t,0)/EXN*100);
+    total+=pct; if(ks.length) lastStarted=u.n;
+    const uniq=[...new Set(u.list.map(e=>e.pv))];
+    return `<a class="ucard" href="unit.html?u=${u.n}">
+      <div class="row"><div><div class="num">UNIT ${pad(u.n)}</div><h3 class="en">${esc(u.list[0].pv)} → ${esc(u.list[u.list.length-1].pv)}</h3></div>
+      <div class="ring" style="--p:${pct}" data-v="${pct}"></div></div>
+      <div class="range">No. ${u.from} – ${u.to} · 구동사 ${u.list.length}개</div>
+      <div class="chips">${uniq.slice(0,6).map(p=>`<span class="chip">${esc(p)}</span>`).join('')}${uniq.length>6?`<span class="chip">+${uniq.length-6}</span>`:''}</div>
+    </a>`;}).join('');
+  document.getElementById('myPct').textContent=Math.round(total/units.length)+'%';
+  if(lastStarted){const b=document.getElementById('contBtn'); b.href='unit.html?u='+lastStarted; b.textContent='▶ Unit '+lastStarted+' 이어서 학습하기';}
+
+  // search
+  const unitOf=id=>Math.ceil(id/20);
+  const parts=['all','up','out','off','down','on','in','back','away','over','around','for','into','with','by','apart','through'];
+  const pf=document.getElementById('pfil'); let cur='all';
+  pf.innerHTML=parts.map(p=>`<button data-p="${p}" class="${p==='all'?'on':''}">${p==='all'?'전체':p}</button>`).join('');
+  pf.onclick=e=>{const b=e.target.closest('button'); if(!b) return; cur=b.dataset.p; pf.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); render();};
+  const q=document.getElementById('q'); q.oninput=render;
+  function render(){
+    const s=q.value.trim().toLowerCase();
+    const list=entries.filter(e=>{
+      if(cur!=='all' && !e.pv.toLowerCase().split(' ').slice(1).includes(cur)) return false;
+      if(!s) return true;
+      return e.pv.toLowerCase().includes(s)||e.mean.includes(s)||e.en.toLowerCase().includes(s)||e.ko.includes(s);
+    });
+    document.getElementById('cnt').textContent=list.length+'개';
+    document.getElementById('res').innerHTML=list.map(e=>`<div class="res">
+      <button class="au sm" data-id="${e.id}" aria-label="듣기">${ICON}</button>
+      <div class="t"><b class="en">${esc(e.pv)}</b> <span class="m">${esc(e.mean)}</span>
+      <div class="e">${EV.hl(e.en)}</div></div>
+      <a class="go" href="unit.html?u=${unitOf(e.id)}#e${e.id}">Unit ${unitOf(e.id)} →</a></div>`).join('');
+  }
+  document.getElementById('res').onclick=ev=>{const b=ev.target.closest('.au'); if(!b) return; playWord(entries[b.dataset.id-1],b);};
+  render();
+})();
+</script>
+</body>
+</html>
