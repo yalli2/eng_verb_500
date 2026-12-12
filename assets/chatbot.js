@@ -332,7 +332,20 @@
     add(esc(text),'me'); input.value='';
     const t=add('<span class="cb-typing"><span></span><span></span><span></span></span>','bot');
     setTimeout(()=>{ let r; try{ r=respond(text==='하나 더 추천'?'오늘의 구동사':text); }catch(err){ r='앗, 오류가 났어요. 다시 한 번 물어봐 주세요 🙏'; console.error(err); }
-      t.innerHTML=r; body.scrollTop=body.scrollHeight; },380);
+      const miss=/이 교재의 500개 구동사에 없어요|잘 이해하지 못했어요/.test(r);
+      if(!miss){ t.innerHTML=r; body.scrollTop=body.scrollHeight; return; }
+      askAI(text).then(a=>{ t.innerHTML=a; }).catch(()=>{ t.innerHTML=r; }).then(()=>{ body.scrollTop=body.scrollHeight; }); },380);
+  }
+  /* 교재에 없는 질문은 공용 AI 서버(dainedu-chat)가 답해요 */
+  const AI_URL='https://dainedu-chat.buyeon-hwang.workers.dev', AI_HIST=[];
+  async function askAI(q){
+    AI_HIST.push({role:'user',content:q});
+    const page=(document.querySelector('main')||document.body).innerText.slice(0,3000);
+    const res=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'eng_verb_500',cat:'en',lang:'en',uiLang:'ko',name:'구동사 500',title:document.title,page,persona:'너의 이름은 "구동사 도우미". 영어 구동사(phrasal verb) 학습 도우미로, 한국인 학습자에게 한국어로 짧게 설명하고 영어 예문과 뜻을 붙인다.',messages:AI_HIST.slice(-10)})});
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok||!j.reply){ AI_HIST.pop(); throw new Error('ai'); }
+    AI_HIST.push({role:'assistant',content:j.reply});
+    return j.reply.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^[-*] (.*)$/gm,'• $1').replace(/\n/g,'<br>')+'<br><small style="opacity:.6">🤖 AI 답변 — 교재 500개 목록 밖의 내용일 수 있어요.</small>';
   }
   function open(){ panel.classList.add('open'); fab.classList.add('hide'); if(!body.children.length) welcome(); setTimeout(()=>input.focus(),200); }
   function close(){ panel.classList.remove('open'); fab.classList.remove('hide'); }
